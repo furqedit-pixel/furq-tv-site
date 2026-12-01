@@ -196,11 +196,13 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .s-search span { color: #1b1f2a; font-weight: 600; }
 .s-app { display: grid; grid-template-columns: auto 1fr auto; gap: 1em; align-items: center; background: #fff; border-radius: 1em; padding: 1em; box-shadow: 0 .4em 1.2em -.6em rgba(0,0,0,.25); }
 .s-app-txt { display: grid; line-height: 1.2; }
-.s-app-txt b { font-size: 1.2em; }
+.s-app-txt b { font-size: 1.05em; }
 .s-app-txt small { color: #6b7285; }
 .s-dl-icon { width: 3.6em; height: 3.6em; border-radius: .9em; background: #f47b20; display: grid; place-items: center; }
 .s-dl-icon svg { width: 70%; height: 70%; }
 .s-dl-icon.sm { width: 1.8em; height: 1.8em; border-radius: .4em; }
+.s-dl-img { width: 3.6em; height: 3.6em; border-radius: .9em; display: block; }
+.s-dl-img.sm { width: 1.8em; height: 1.8em; border-radius: .4em; box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
 .s-dl { background: #fff; display: grid; grid-template-rows: auto 1fr; }
 .s-dl-bar { background: #f47b20; color: #fff; font-weight: 800; font-size: 1.25em; padding: .6em 1em; display: flex; align-items: center; gap: .6em; }
 .s-dl-body { display: flex; gap: .8em; align-items: center; padding: 1.4em 1em; align-self: start; }
@@ -231,7 +233,7 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .paths li { background: var(--panel-2); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; font-size: .84rem; min-width: 0; }
 .paths b { color: var(--silver); font-weight: 700; }
 .paths span { color: var(--muted); overflow-wrap: anywhere; }
-.steps-visual .tip { order: 2; font-size: .85rem; }
+.steps-visual .tip { order: 2; font-size: .85rem; color: var(--muted); }
 
 .login { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
 .login .box p { color: var(--muted); font-size: .95rem; }
@@ -396,21 +398,22 @@ footer p { max-width: 80ch; }
         <li>
           <div class="shot" aria-hidden="true">
             <div class="s-store">
-              <div class="s-search"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg> <span>Downloader</span></div>
+              <div class="s-search"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg> <span>Downloader by AFTVnews</span></div>
               <div class="s-app">
-                <div class="s-dl-icon"><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13V4zM5 18h14v2H5z"/></svg></div>
-                <div class="s-app-txt"><b>Downloader</b><small>Ferramentas</small></div>
+                <img class="s-dl-img" src="assets/downloader.png" alt="Ícone do Downloader by AFTVnews">
+                <div class="s-app-txt"><b>Downloader by AFTVnews</b><small>AFTVnews.com</small></div>
                 <span class="s-btn s-green">Instalar</span>
               </div>
             </div>
           </div>
           <h3>Instale o Downloader</h3>
-          <p>Na loja da TV (Play Store ou Amazon Appstore), procure <b>Downloader</b>. É o app com o ícone laranja. Instale e abra.</p>
+          <p>Na loja da TV (Play Store ou Amazon Appstore), procure <b>Downloader by AFTVnews</b>: ícone laranja com a letra <b>D</b> e uma seta, publicado por AFTVnews.com. Instale e abra.</p>
+          <p class="tip">Cuidado com apps parecidos, como o “Downloader TV”: o certo é o da <b>AFTVnews</b>.</p>
         </li>
         <li>
           <div class="shot" aria-hidden="true">
             <div class="s-dl">
-              <div class="s-dl-bar"><span class="s-dl-icon sm"><svg viewBox="0 0 24 24" fill="#fff"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13V4zM5 18h14v2H5z"/></svg></span> Downloader</div>
+              <div class="s-dl-bar"><img class="s-dl-img sm" src="assets/downloader.png" alt=""> Downloader</div>
               <div class="s-dl-body">
                 <div class="s-input"><span class="s-caret">6181135</span></div>
                 <span class="s-btn s-orange">Go</span>
