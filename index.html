@@ -193,7 +193,8 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .s-brand { background: linear-gradient(100deg, var(--cyan), var(--purple)); align-self: stretch; text-align: center; }
 .s-store { background: #f4f5f8; color: #1b1f2a; padding: .9em; display: grid; gap: .7em; align-content: start; }
 .s-search { background: #fff; border-radius: 2em; padding: .7em 1.2em; border: 1px solid #dde1ea; font-size: 1.1em; display: flex; gap: .6em; align-items: center; color: #555c6e; }
-.s-search span { color: #1b1f2a; font-weight: 600; }
+.s-search span { color: #1b1f2a; font-weight: 600; white-space: nowrap; }
+.s-search { white-space: nowrap; overflow: hidden; }
 .s-app { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); grid-template-rows: auto auto; gap: .5em .8em; align-items: center; background: #fff; border-radius: 1em; padding: .8em; box-shadow: 0 .4em 1.2em -.6em rgba(0,0,0,.25); }
 .s-app .s-btn { grid-column: 1 / -1; text-align: center; padding: .35em; }
 .s-app-txt { display: grid; line-height: 1.2; }
@@ -399,7 +400,7 @@ footer p { max-width: 80ch; }
         <li>
           <div class="shot" aria-hidden="true">
             <div class="s-store">
-              <div class="s-search"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg> <span>Downloader by AFTVnews</span></div>
+              <div class="s-search"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0A4.5 4.5 0 1 1 14 9.5 4.5 4.5 0 0 1 9.5 14z"/></svg> <span>Downloader</span></div>
               <div class="s-app">
                 <img class="s-dl-img" src="assets/downloader.png" alt="Ícone do Downloader by AFTVnews">
                 <div class="s-app-txt"><b>Downloader by AFTVnews</b><small>AFTVnews.com</small></div>
