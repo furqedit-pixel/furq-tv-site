@@ -128,7 +128,7 @@ p { margin: 0; }
 .clock { font-family: var(--display); font-weight: 700; font-size: 1.5em; color: var(--silver); font-variant-numeric: tabular-nums; }
 .grid { margin-top: 1.4em; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1em; }
 .card { min-width: 0; }
-.card .tile { aspect-ratio: 16 / 10; border-radius: .9em; background: var(--panel-2); display: grid; place-items: center; position: relative; font-family: var(--display); font-weight: 800; font-size: 1.5em; color: #c7cce0; letter-spacing: .02em; }
+.card .tile { aspect-ratio: 16 / 10; border-radius: .9em; background: var(--panel-2); display: grid; place-items: center; position: relative; font-family: var(--display); font-weight: 800; font-size: 1.2em; color: #c7cce0; letter-spacing: .02em; white-space: nowrap; overflow: hidden; padding: 1.2em .4em 0; }
 .card.on .tile { outline: .25em solid #fff; transform: scale(1.05); box-shadow: 0 1.2em 2em -1em rgba(0,0,0,.8); }
 .card .star { position: absolute; top: .45em; right: .45em; width: 1.5em; height: 1.5em; border-radius: 50%; background: rgba(5,8,20,.8); display: grid; place-items: center; color: var(--gold); font-size: .85em; }
 .card .live { position: absolute; left: .55em; top: .55em; background: var(--live); color: #fff; font-family: var(--body); font-size: .55em; font-weight: 700; padding: .15em .5em; border-radius: .3em; }
