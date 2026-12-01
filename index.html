@@ -191,17 +191,18 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 .s-orange { background: #f47b20; }
 .s-blue { background: #2f6fed; }
 .s-brand { background: linear-gradient(100deg, var(--cyan), var(--purple)); align-self: stretch; text-align: center; }
-.s-store { background: #f4f5f8; color: #1b1f2a; padding: 1.2em; display: grid; gap: 1em; align-content: start; }
+.s-store { background: #f4f5f8; color: #1b1f2a; padding: .9em; display: grid; gap: .7em; align-content: start; }
 .s-search { background: #fff; border-radius: 2em; padding: .7em 1.2em; border: 1px solid #dde1ea; font-size: 1.1em; display: flex; gap: .6em; align-items: center; color: #555c6e; }
 .s-search span { color: #1b1f2a; font-weight: 600; }
-.s-app { display: grid; grid-template-columns: auto 1fr auto; gap: 1em; align-items: center; background: #fff; border-radius: 1em; padding: 1em; box-shadow: 0 .4em 1.2em -.6em rgba(0,0,0,.25); }
+.s-app { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); grid-template-rows: auto auto; gap: .5em .8em; align-items: center; background: #fff; border-radius: 1em; padding: .8em; box-shadow: 0 .4em 1.2em -.6em rgba(0,0,0,.25); }
+.s-app .s-btn { grid-column: 1 / -1; text-align: center; padding: .35em; }
 .s-app-txt { display: grid; line-height: 1.2; }
-.s-app-txt b { font-size: 1.05em; }
+.s-app-txt b { font-size: 1.05em; line-height: 1.15; }
 .s-app-txt small { color: #6b7285; }
 .s-dl-icon { width: 3.6em; height: 3.6em; border-radius: .9em; background: #f47b20; display: grid; place-items: center; }
 .s-dl-icon svg { width: 70%; height: 70%; }
 .s-dl-icon.sm { width: 1.8em; height: 1.8em; border-radius: .4em; }
-.s-dl-img { width: 3.6em; height: 3.6em; border-radius: .9em; display: block; }
+.s-dl-img { width: 3.4em; height: 3.4em; min-width: 3.4em; border-radius: .8em; display: block; flex: none; }
 .s-dl-img.sm { width: 1.8em; height: 1.8em; border-radius: .4em; box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
 .s-dl { background: #fff; display: grid; grid-template-rows: auto 1fr; }
 .s-dl-bar { background: #f47b20; color: #fff; font-weight: 800; font-size: 1.25em; padding: .6em 1em; display: flex; align-items: center; gap: .6em; }
