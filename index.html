@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FURQ TV · Player para Android TV, Fire TV e TV Box</title>
-<meta name="description" content="FURQ TV organiza sua lista em canais ao vivo, filmes e séries, com guia de programação, favoritos e controle dos pais. No Downloader, digite o código 6181135.">
+<meta name="description" content="FURQ TV: player para Android TV, Fire TV Stick e TV Box. Teste grátis de 6 horas, planos sem fidelidade e suporte humano todos os dias.">
 <meta name="theme-color" content="#050814">
 <link rel="icon" type="image/png" href="assets/simbolo.png">
 <link rel="apple-touch-icon" href="assets/simbolo.png">
 <link rel="canonical" href="https://furqtv.com/">
+<link rel="alternate" hreflang="pt-BR" href="https://furqtv.com/">
+<link rel="alternate" hreflang="en" href="https://furqtv.com/en/">
+<link rel="alternate" hreflang="es" href="https://furqtv.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://furqtv.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://furqtv.com/">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="FURQ TV · Seu mundo. Seu entretenimento.">
-<meta property="og:description" content="App para Android TV, Fire TV Stick e TV Box. No Downloader, digite o código 6181135.">
+<meta property="og:description" content="FURQ TV: player para Android TV, Fire TV Stick e TV Box. Teste grátis de 6 horas, planos sem fidelidade e suporte humano todos os dias.">
 <meta property="og:image" content="https://furqtv.com/assets/previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -49,6 +54,7 @@
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 body {
+  overflow-x: clip;   /* o brilho atrás da TV não pode alargar a página */
   background: var(--navy);
   color: var(--silver);
   font-family: var(--body);
@@ -73,7 +79,7 @@ p { margin: 0; }
 .topnav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: .95rem; }
 .topnav a:hover { color: var(--silver); }
 .topnav .btn { padding: 10px 18px; font-size: .92rem; }
-@media (max-width: 760px) { .topnav a:not(.btn) { display: none; } }
+@media (max-width: 760px) { .topnav > a:not(.btn) { display: none; } .topnav { gap: 12px; } }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
@@ -258,6 +264,13 @@ section { padding-block: 72px; border-top: 1px solid var(--line); }
 footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var(--muted); font-size: .86rem; display: grid; gap: 10px; }
 footer p { max-width: 80ch; }
 
+/* ---------- seletor de idioma ---------- */
+.langs { display: flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.langs a { padding: 7px 10px; font-family: var(--display); font-weight: 700; font-size: .82rem; letter-spacing: .06em; color: var(--muted); text-decoration: none; }
+.langs a + a { border-left: 1px solid var(--line); }
+.langs a[aria-current] { background: var(--panel-2); color: var(--cyan); }
+.langs a:hover { color: var(--silver); }
+
 /* ---------- cabeçalho fixo ---------- */
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--navy); }
 .topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: rgba(5,8,20,.88); box-shadow: 0 0 0 100vmax rgba(5,8,20,.88); clip-path: inset(0 -100vmax); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; }
@@ -319,7 +332,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; align-content: start; color: var(--silver); font-size: .93rem; }
 .plan ul li { display: flex; gap: 9px; }
 .plan ul li::before { content: "✓"; color: var(--cyan); font-weight: 800; }
-.plan .btn { justify-content: center; width: 100%; }
+.plan .btn { justify-content: center; width: 100%; padding: 14px 10px; font-size: 1rem; white-space: nowrap; }
 .plan-note { margin-top: 22px; color: var(--muted); font-size: .9rem; display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .plan-note span::before { content: "•"; color: var(--purple); margin-right: 8px; }
 
@@ -369,6 +382,11 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-
       <a href="#aparelhos">Aparelhos</a>
       <a href="#instalar">Como instalar</a>
       <a href="#duvidas">Dúvidas</a>
+      <div class="langs" role="group" aria-label="Idioma">
+        <a href="https://furqtv.com/" lang="pt-BR" hreflang="pt-BR" aria-current="true">PT</a>
+        <a href="https://furqtv.com/en/" lang="en" hreflang="en">EN</a>
+        <a href="https://furqtv.com/es/" lang="es" hreflang="es">ES</a>
+      </div>
       <a class="btn btn-primary js-wa" data-msg="Olá! Quero fazer o teste grátis de 6 horas do FURQ TV." href="#planos">Teste grátis</a>
     </nav>
   </header>
