@@ -423,7 +423,10 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-
 .tour-steps li.on kbd { border-color: var(--purple); color: #fff; box-shadow: 0 0 0 3px rgba(123,45,255,.25); }
 @media (max-width: 900px) {
   .tour-grid { grid-template-columns: 1fr; gap: 0; }
-  .tour-tv { top: calc(var(--hdr, 64px) - 1px); z-index: 3; background: var(--navy); box-shadow: 0 0 0 100vmax var(--navy); clip-path: inset(0 -100vmax); padding-block: 8px 18px; }
+  /* No celular: sem 3D e sem sombra gigante (alguns celulares pintavam a tela toda de preto) */
+  .tour-tv { top: calc(var(--hdr, 64px) - 1px); z-index: 3; background: var(--navy); perspective: none; padding: 8px max(16px, env(safe-area-inset-left, 0px)) 18px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+  .tour-tv .tv3d, .tour-tv .tv3d .tv-frame { transform: none !important; transform-style: flat; }
+  .tour-tv .slab, .tour-tv .tv3d::before { display: none; }
   .tour-steps li, .tour-steps li:first-child { min-height: 52vh; padding-top: 24px; align-content: start; }
 }
 .screens { display: grid; aspect-ratio: 16 / 9; border-radius: 9px; overflow: hidden; background: var(--navy); }
@@ -1061,7 +1064,7 @@ footer .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-
       var n = +li.getAttribute('data-s');
       steps.forEach(function (s) { s.classList.toggle('on', s === li); });
       scr.forEach(function (s, k) { s.classList.remove('on'); if (k === n) { void s.offsetWidth; s.classList.add('on'); } });
-      if (!calm) ttv.style.transform = 'rotateX(4deg) rotateY(' + (small() ? li.getAttribute('data-ry') / 2 : li.getAttribute('data-ry')) + 'deg)';
+      ttv.style.transform = (calm || small()) ? '' : 'rotateX(4deg) rotateY(' + li.getAttribute('data-ry') + 'deg)';
     }
     if (steps.length && ttv && 'IntersectionObserver' in window) {
       var stepWatch = new IntersectionObserver(function (es) {
